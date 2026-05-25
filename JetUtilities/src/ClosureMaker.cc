@@ -141,18 +141,18 @@ void ClosureMaker::closeFiles() {
 
 //______________________________________________________________________________
 void ClosureMaker::makeLines() {
-    pair<int,int> min_max;
-    //if(var.EqualTo("pt",TString::kIgnoreCase)) {
+    pair<double,double> min_max;
+
     if(var == VARIABLES::refpt || var == VARIABLES::jtpt || var == VARIABLES::ptclpt) {
-        min_max = make_pair(0,5000);
+        min_max = make_pair(vpt[0], vpt[NPtBins]);
     }
-    //else if(var.EqualTo("eta",TString::kIgnoreCase)) {
     else if(var == VARIABLES::refeta || var == VARIABLES::jteta) {
-        min_max = make_pair(-6,6);
+        min_max = make_pair(veta[0], veta[NETA]);
     }
     else {
         min_max = make_pair(-10000,10000);
     }
+
     line = new TF1("line","0*x+1",min_max.first,min_max.second);
     line->SetLineColor(1);
     line->SetLineWidth(2);
@@ -166,6 +166,32 @@ void ClosureMaker::makeLines() {
     lineMinus->SetLineWidth(2);
     lineMinus->SetLineStyle(3);
 }
+// void ClosureMaker::makeLines() {
+//     pair<int,int> min_max;
+//     //if(var.EqualTo("pt",TString::kIgnoreCase)) {
+//     if(var == VARIABLES::refpt || var == VARIABLES::jtpt || var == VARIABLES::ptclpt) {
+//         min_max = make_pair(0,5000);
+//     }
+//     //else if(var.EqualTo("eta",TString::kIgnoreCase)) {
+//     else if(var == VARIABLES::refeta || var == VARIABLES::jteta) {
+//         min_max = make_pair(-6,6);
+//     }
+//     else {
+//         min_max = make_pair(-10000,10000);
+//     }
+//     line = new TF1("line","0*x+1",min_max.first,min_max.second);
+//     line->SetLineColor(1);
+//     line->SetLineWidth(2);
+//     line->SetLineStyle(2);
+//     linePlus = new TF1("linePlus","0*x+1.01",min_max.first,min_max.second);
+//     linePlus->SetLineColor(1);
+//     linePlus->SetLineWidth(2);
+//     linePlus->SetLineStyle(3);
+//     lineMinus = new TF1("lineMinus","0*x+0.99",min_max.first,min_max.second);
+//     lineMinus->SetLineColor(1);
+//     lineMinus->SetLineWidth(2);
+//     lineMinus->SetLineStyle(3);
+// }
 
 //______________________________________________________________________________
 void ClosureMaker::loopOverDirectories() {
