@@ -116,7 +116,13 @@ int main(int argc,char**argv)
       XrdCl::DirListFlags::Flags flags = XrdCl::DirListFlags::None;
       XrdCl::URL url(url_string);
       XrdCl::FileSystem fs(url);
-      fs.DirList(input,flags,response);
+      //fs.DirList(input,flags,response);
+      XrdCl::XRootDStatus st = fs.DirList(input, flags, response);
+      if (!st.IsOK()) {
+        std::cerr << "XRootD DirList failed for " << input
+        << ": " << st.ToStr() << std::endl;
+        return 1;
+      }
       for(auto iresp=response->Begin(); iresp!=response->End(); iresp++) {
         if((*iresp)->GetName().find(".root")!=std::string::npos) {
            cout << "\tAdding " << url_string << input << (*iresp)->GetName() << endl;
